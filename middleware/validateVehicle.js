@@ -1,7 +1,9 @@
 const validateVehicle = (req, res, next) => {
-    if (!req.body.licensePlate) {
+    const { make, model, year, licensePlate } = req.body;
+
+    if (!make || !model || !year || !licensePlate) {
         return res.status(400).json({
-            message: 'License plate is required'
+            message: 'Make, model, year, and license plate are required'
         });
     }
 

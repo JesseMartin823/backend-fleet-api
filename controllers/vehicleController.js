@@ -12,7 +12,7 @@ const getVehicles = async (req, res, next) => {
 
 const addVehicle = async (req, res, next) => {
     try {
-        const vehicle =await Vehicle.create(req.body);
+        const vehicle = await Vehicle.create(req.body);
 
         res.status(201).json(vehicle);
     } catch (error) {
